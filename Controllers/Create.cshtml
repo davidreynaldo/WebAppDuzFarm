@@ -1,0 +1,74 @@
+﻿@page
+@model AppLogin.Controllers.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Medicamento</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Medicamento.NombreMedicamento" class="control-label"></label>
+                <input asp-for="Medicamento.NombreMedicamento" class="form-control" />
+                <span asp-validation-for="Medicamento.NombreMedicamento" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Medicamento.PrincipioActivo" class="control-label"></label>
+                <input asp-for="Medicamento.PrincipioActivo" class="form-control" />
+                <span asp-validation-for="Medicamento.PrincipioActivo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Medicamento.CodigoInterno" class="control-label"></label>
+                <input asp-for="Medicamento.CodigoInterno" class="form-control" />
+                <span asp-validation-for="Medicamento.CodigoInterno" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Medicamento.Lote" class="control-label"></label>
+                <input asp-for="Medicamento.Lote" class="form-control" />
+                <span asp-validation-for="Medicamento.Lote" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Medicamento.FechaVencimiento" class="control-label"></label>
+                <input asp-for="Medicamento.FechaVencimiento" class="form-control" />
+                <span asp-validation-for="Medicamento.FechaVencimiento" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Medicamento.PrecioCompra" class="control-label"></label>
+                <input asp-for="Medicamento.PrecioCompra" class="form-control" />
+                <span asp-validation-for="Medicamento.PrecioCompra" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Medicamento.PrecioVenta" class="control-label"></label>
+                <input asp-for="Medicamento.PrecioVenta" class="form-control" />
+                <span asp-validation-for="Medicamento.PrecioVenta" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Medicamento.Cantidad" class="control-label"></label>
+                <input asp-for="Medicamento.Cantidad" class="form-control" />
+                <span asp-validation-for="Medicamento.Cantidad" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Medicamento.LaboProveedor" class="control-label"></label>
+                <input asp-for="Medicamento.LaboProveedor" class="form-control" />
+                <span asp-validation-for="Medicamento.LaboProveedor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

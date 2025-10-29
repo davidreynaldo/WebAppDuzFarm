@@ -1,0 +1,84 @@
+﻿@page
+@model AppLogin.Controllers.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Medicamento[0].NombreMedicamento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Medicamento[0].PrincipioActivo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Medicamento[0].CodigoInterno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Medicamento[0].Lote)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Medicamento[0].FechaVencimiento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Medicamento[0].PrecioCompra)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Medicamento[0].PrecioVenta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Medicamento[0].Cantidad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Medicamento[0].LaboProveedor)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Medicamento) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreMedicamento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PrincipioActivo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CodigoInterno)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Lote)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaVencimiento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PrecioCompra)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PrecioVenta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cantidad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LaboProveedor)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.IdMedicamento">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.IdMedicamento">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.IdMedicamento">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

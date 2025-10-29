@@ -1,0 +1,110 @@
+﻿@using System.Security.Claims
+@{
+    var usuario = User?.Identity?.IsAuthenticated == true ? User.Identity.Name : null;
+    var imagenPerfil = User?.Claims.FirstOrDefault(c => c.Type == "ImagenPerfil")?.Value ?? "/img/default.png";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AppLogin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AppLogin.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/StyleLogin.css" />
+
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebarMenu">
+        <div class="user-info">
+            <img src="@imagenPerfil" alt="Perfil" />
+            <div>
+                <div>@usuario</div>
+                <small class="text-muted">Conectado</small>
+            </div>
+        </div>
+
+        <nav class="nav flex-column mt-3">
+            <a class="nav-link" data-bs-toggle="collapse" href="#submenuInicio" role="button">
+                🏠 Inicio
+            </a>
+            <div class="collapse" id="submenuInicio">
+                <ul class="list-unstyled ms-3">
+                    <li><a asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                </ul>
+            </div>
+
+            <a class="nav-link" data-bs-toggle="collapse" href="#submenuMedicamento" role="button">
+                💊 Medicamentos
+            </a>
+            <div class="collapse" id="submenuMedicamento">
+                <ul class="list-unstyled ms-3">
+                    <li><a asp-controller="Medicamento" asp-action="Index">📋 Lista</a></li>
+                    <li><a asp-controller="Medicamento" asp-action="Create">➕ Nuevo</a></li>
+                </ul>
+            </div>
+
+            <a class="nav-link" data-bs-toggle="collapse" href="#submenuUsuarios" role="button">
+                👤 Usuarios
+            </a>
+            <div class="collapse" id="submenuUsuarios">
+                <ul class="list-unstyled ms-3">
+                    <li><a asp-controller="Usuario" asp-action="Index">📋 Lista</a></li>
+                    <li><a asp-controller="Usuario" asp-action="Create">➕ Nuevo</a></li>
+                </ul>
+            </div>
+
+            <a class="nav-link" data-bs-toggle="collapse" href="#submenuVentas" role="button">
+                🛒 Ventas
+            </a>
+            <div class="collapse" id="submenuVentas">
+                <ul class="list-unstyled ms-3">
+                    <li><a asp-controller="Ventas" asp-action="Index">📋 Historial</a></li>
+                    <li><a asp-controller="Ventas" asp-action="Create">➕ Nueva Venta</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <form asp-controller="Acceso" asp-action="Logout" method="post" class="mt-auto p-3">
+            <button type="submit" class="btn btn-danger w-100">Cerrar Sesión</button>
+        </form>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="content">
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-light bg-light border-bottom shadow-sm">
+                <div class="container-fluid">
+                    <button class="btn btn-outline-dark d-md-none me-2" type="button" id="sidebarToggle">
+                        ☰
+                    </button>
+                    <a class="navbar-brand" asp-controller="Home" asp-action="Index">AppLogin</a>
+                </div>
+            </nav>
+        </header>
+
+        <main role="main" class="flex-grow-1 container mt-3">
+            @RenderBody()
+        </main>
+
+        <footer class="border-top footer text-muted mt-3">
+            <div class="container">
+                &copy; 2025 - AppLogin - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // Toggle sidebar en móviles
+        document.getElementById("sidebarToggle").addEventListener("click", function () {
+            document.getElementById("sidebarMenu").classList.toggle("show");
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
